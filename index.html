@@ -45,6 +45,14 @@ iframe.on{visibility:visible}
 .box button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;font:700 15px "Chakra Petch",sans-serif;color:#05080f;background:linear-gradient(90deg,#00e5ff,#39c6ff);box-shadow:0 0 16px rgba(0,229,255,.35);cursor:pointer}
 .box .ghost{background:rgba(127,147,176,.16);color:#e6f1ff;box-shadow:none}
 .err{color:#ff4d6d;font-size:13px;margin-top:8px;min-height:1em}
+@media (min-width:1060px) and (min-height:480px){   /* PC: เมนูย้ายไปซ้าย */
+body{flex-direction:row}
+.bar{flex-direction:column;align-items:stretch;width:180px;padding:18px 12px;gap:8px;border-bottom:0;border-right:1px solid rgba(0,229,255,.22)}
+.brand{font-size:16px;letter-spacing:.14em;padding:2px 4px 16px}
+.tab{flex:none;text-align:left;padding:12px 14px;font-size:15px}.tab b{margin-left:6px}
+.tab:not(.on):hover{border-color:rgba(0,229,255,.55);color:#e6f1ff}
+main{min-width:0}
+}
 </style>
 </head>
 <body>
