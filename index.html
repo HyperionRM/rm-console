@@ -27,7 +27,7 @@ body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .tab{flex:1;white-space:nowrap;text-align:center;color:#9fb3cc;border:1px solid rgba(0,229,255,.18);background:rgba(13,22,40,.6);border-radius:10px;padding:8px;font:600 14px/1.3 "Chakra Petch",sans-serif;cursor:pointer;transition:.2s}
 .tab b{font-weight:600}
 @media (max-width:640px){.bar{gap:5px;padding:8px}.tab{padding:7px 2px;font-size:12px}.tab b{display:block;font-size:10.5px;line-height:1.2}}
-@media (max-width:380px){.tab b{display:none}.tab{font-size:16px}}
+
 .tab.on{color:#05080f;background:linear-gradient(90deg,#00e5ff,#39c6ff);border-color:#00e5ff;box-shadow:0 0 16px rgba(0,229,255,.45)}
 main{position:relative;flex:1}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#05080f;visibility:hidden}
@@ -45,7 +45,7 @@ iframe.on{visibility:visible}
 .box button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;font:700 15px "Chakra Petch",sans-serif;color:#05080f;background:linear-gradient(90deg,#00e5ff,#39c6ff);box-shadow:0 0 16px rgba(0,229,255,.35);cursor:pointer}
 .box .ghost{background:rgba(127,147,176,.16);color:#e6f1ff;box-shadow:none}
 .err{color:#ff4d6d;font-size:13px;margin-top:8px;min-height:1em}
-@media (min-width:1060px) and (min-height:480px){   /* PC: เมนูย้ายไปซ้าย */
+@media (min-width:1080px) and (min-height:480px){   /* PC: เมนูย้ายไปซ้าย */
 body{flex-direction:row}
 .bar{flex-direction:column;align-items:stretch;width:180px;padding:18px 12px;gap:8px;border-bottom:0;border-right:1px solid rgba(0,229,255,.22)}
 .brand{font-size:16px;letter-spacing:.14em;padding:2px 4px 16px}
@@ -53,15 +53,55 @@ body{flex-direction:row}
 .tab:not(.on):hover{border-color:rgba(0,229,255,.55);color:#e6f1ff}
 main{min-width:0}
 }
+
+.brand{letter-spacing:0;gap:10px}.brand>span,.brand>i,.tab em{display:none}
+.wm,.core,.ic{display:block;fill:none;flex:none}
+.wm{stroke:#7ff3ff;stroke-width:2.1;overflow:visible;filter:drop-shadow(0 0 5px rgba(0,229,255,.75))}
+.core{stroke:#00e5ff;stroke-width:2;overflow:visible}.core .hx{fill:rgba(0,229,255,.09);filter:drop-shadow(0 0 4px rgba(0,229,255,.6))}.core .rot circle{stroke-dasharray:22 11.33;stroke-width:2.4}
+.core .rot{transform-origin:24px 24px;animation:spin 9s linear infinite}.core .dot{fill:#39ff88;stroke:none;filter:drop-shadow(0 0 5px #39ff88);animation:blink 2s infinite}.brand.off .dot{fill:#ff4d6d;filter:drop-shadow(0 0 5px #ff4d6d)}
+.ic{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;position:relative}
+.bar{position:relative;box-shadow:none;border:0;background:linear-gradient(rgba(0,229,255,.045) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,rgba(0,229,255,.045) 1px,transparent 1px) 0 0/22px 100%,#050911}
+.tab,.tab.on,.tab:not(.on):hover{background:none;border:0;border-radius:0;box-shadow:none}
+.tab{position:relative;isolation:isolate;display:flex;align-items:center;color:#8fb0c9;min-width:0}
+.tab b{margin:0;position:relative}.tab::before,.tab::after{content:"";position:absolute;z-index:-1;transition:.2s}
+.tab:not(.on):hover{color:#e9fbff}
+.tab:focus-visible,.brand:focus-visible{outline:2px solid #7ff3ff;outline-offset:3px}
+@keyframes blink{50%{opacity:.35}}
+@media (min-width:1080px) and (min-height:480px){
+.bar{width:200px;padding:18px 14px;gap:10px}
+.bar::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:linear-gradient(#00e5ff,rgba(0,229,255,.18) 30%,rgba(0,229,255,.18) 75%,#00e5ff)}
+.brand{padding:0 0 16px}.core{width:36px}.wm{width:124px}
+.tab{gap:12px;height:50px;padding:0 14px;font-size:15.5px;letter-spacing:.05em}
+}
+@media (max-width:1079.9px),(max-height:479.9px){
+.bar{padding:9px 14px;gap:10px}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,#00e5ff,rgba(0,229,255,.2) 30%,rgba(0,229,255,.2) 75%,#00e5ff)}
+.brand{padding:0 8px 0 0}.core{width:34px}.wm{width:118px}
+.tab{justify-content:center;gap:10px;height:44px;padding:0 6px;font-size:14px}
+}
+@media (max-width:640px){
+.bar{padding:8px;gap:6px}.brand{padding:0}.brand .wm{display:none}.core{width:32px}
+.tab{flex-direction:column;justify-content:center;gap:3px;height:52px;padding:0 2px}.tab b{display:block;font-size:11px;line-height:1.2}.ic{width:20px;height:20px}
+}
+
+.wm{stroke:#c8fbff;stroke-width:1.8;filter:drop-shadow(2.5px 0 0 rgba(0,120,255,.75)) drop-shadow(0 0 6px rgba(0,229,255,.7));-webkit-mask:repeating-linear-gradient(#000 0 2px,rgba(0,0,0,.45) 2px 3px);mask:repeating-linear-gradient(#000 0 2px,rgba(0,0,0,.45) 2px 3px)}
+.tab::before{inset:0;background:repeating-linear-gradient(rgba(0,229,255,.1) 0 1px,transparent 1px 4px)}
+.tab::after{inset:0;--k:rgba(0,229,255,.55);--z:9px;background:linear-gradient(var(--k),var(--k)) 0 0/var(--z) 1.5px,linear-gradient(var(--k),var(--k)) 0 0/1.5px var(--z),linear-gradient(var(--k),var(--k)) 100% 0/var(--z) 1.5px,linear-gradient(var(--k),var(--k)) 100% 0/1.5px var(--z),linear-gradient(var(--k),var(--k)) 0 100%/var(--z) 1.5px,linear-gradient(var(--k),var(--k)) 0 100%/1.5px var(--z),linear-gradient(var(--k),var(--k)) 100% 100%/var(--z) 1.5px,linear-gradient(var(--k),var(--k)) 100% 100%/1.5px var(--z);background-repeat:no-repeat}
+.tab:hover::after{--z:14px;--k:#00e5ff}
+.tab.on{color:#f2feff;text-shadow:1.5px 0 0 rgba(0,120,255,.9),0 0 10px rgba(0,229,255,.9)}.tab.on .ic{filter:drop-shadow(1.5px 0 0 rgba(0,120,255,.9)) drop-shadow(0 0 5px #00e5ff)}
+.tab.on::before{background:repeating-linear-gradient(rgba(180,250,255,.16) 0 1px,transparent 1px 4px),linear-gradient(0deg,rgba(0,229,255,.5),rgba(0,229,255,.06));box-shadow:0 0 22px rgba(0,229,255,.25)}
+.tab.on::after{--z:16px;--k:#e6feff}
+@media (min-width:1080px) and (min-height:480px){.bar{gap:13px}}
+@media (prefers-reduced-motion:reduce){.core *,.brand i{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="bar">
-  <button class="brand" id="brand" title="ตั้งค่าลิงก์"><i></i><span>SENTINEL</span></button>
-  <div class="tab" data-v="plan">🗓️ <b>Plan</b></div>
-  <div class="tab on" data-v="tasks">📋 <b>Tasks</b></div>
-  <div class="tab" data-v="dash">✅ <b>Reports</b></div>
-  <div class="tab" data-v="cal">📅 <b>Days Off</b></div>
+  <button class="brand" id="brand" title="ตั้งค่าลิงก์" aria-label="SENTINEL"><i></i><svg class="core c5" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14V4H14M34 4H44V14M44 34V44H34M14 44H4V34"/><path class="hx" d="M6 24Q24 6 42 24 24 42 6 24Z"/><circle class="dot" cx="24" cy="24" r="4.5"/></svg><svg class="wm" viewBox="0 0 143 20" aria-hidden="true"><path transform="translate(1 1)" d="M13 1H3L1 3V9H13V15L11 17H1"/><path transform="translate(21 1)" d="M13 1H3L1 3V15L3 17H13M5 9H12"/><path transform="translate(41 1)" d="M1 17V1H10L13 4V17"/><path transform="translate(61 1)" d="M0 1H14M7 5V17"/><path transform="translate(81 1)" d="M1 1V17"/><path transform="translate(89 1)" d="M1 17V1H10L13 4V17"/><path transform="translate(109 1)" d="M13 1H3L1 3V15L3 17H13M5 9H12"/><path transform="translate(129 1)" d="M1 1V15L3 17H13"/></svg></button>
+  <div class="tab" data-v="plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20V20H4ZM4 10H20M8 3V7M16 3V7M8 14H11M13 17H16"/></svg><b>Plan</b></div>
+  <div class="tab on" data-v="tasks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5H19V21H5ZM9 3H15V6H9ZM8.5 11H15.5M8.5 15H13"/></svg><b>Tasks</b></div>
+  <div class="tab" data-v="dash"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12M9.3 20V5M14.6 20V14M20 20V8"/></svg><b>Reports</b></div>
+  <div class="tab" data-v="cal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20V20H4ZM4 10H20M8 3V7M16 3V7M9 13L15 18M15 13L9 18"/></svg><b>Days Off</b></div>
 </div>
 <main>
   <div class="load" id="load"><div class="ring"></div>Connecting to Sentinel…</div>
